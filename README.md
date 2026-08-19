@@ -2,8 +2,6 @@
 
 SolidJS library for creating constrained, grid-based 2D layouts.
 
-See [CHANGELOG.md](./CHANGELOG.md) for release notes and unreleased changes.
-
 Solid Grid gives rectangular items freedom within a logical grid. It handles snapping, blocking collisions, surface boundaries, resize constraints, keyboard movement, and deterministic JSON validation while leaving application state with the consumer.
 
 ## Installation
@@ -149,6 +147,29 @@ The library ships sensible headless defaults in `solid-grid/style.css`. Customiz
   --solid-grid-handle-size: 10px;
 }
 ```
+
+`Grid` and `GridItem` also accept a `style` prop, so custom properties can travel with a specific surface or item without overriding its controlled geometry:
+
+```tsx
+<Grid style={{ "--solid-grid-selection-color": "#fbbf24" }} /* … */>
+  <GridItem id="hero" style={{ "--card-image": "url('/hero.jpg')" }}>
+    <article class="card-with-image">Hero</article>
+  </GridItem>
+</Grid>
+```
+
+For state that belongs to an application item rather than its geometry, use `GridItem.render`. It receives the stable grid item ID, so it can look up and render arbitrary content—such as a table—without adding non-geometric data to `GridLayout`:
+
+```tsx
+<Grid layout={layout()} onChange={setLayout}>
+  <GridItem
+    id="sales-table"
+    render={(id) => <SalesTable data={itemData()[id]} />}
+  />
+</Grid>
+```
+
+`render` takes precedence over static `children` if both are provided.
 
 Grid visibility is independent of snapping: `showGrid={false}` hides lines while `snap` continues to constrain interactions.
 

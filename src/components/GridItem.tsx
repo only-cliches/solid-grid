@@ -49,12 +49,14 @@ export function GridItem(props: GridItemProps): JSX.Element {
   let interactable: ReturnType<typeof interact> | undefined;
 
   const item = createMemo(() => context.getItem(props.id));
+  const content = createMemo(() => props.render?.(props.id) ?? props.children);
   const displayedRect = createMemo(() => preview() ?? item());
   const itemStyle = createMemo<JSX.CSSProperties>(() => {
     const rect = displayedRect();
     if (!rect) return {};
     const percent = rectToPercent(rect, context.grid());
     return {
+      ...props.style,
       left: `${percent.left}%`,
       top: `${percent.top}%`,
       width: `${percent.width}%`,
@@ -224,7 +226,7 @@ export function GridItem(props: GridItemProps): JSX.Element {
           props.onKeyDown?.(event);
         }}
       >
-        <div class="solid-grid__content">{props.children}</div>
+        <div class="solid-grid__content">{content()}</div>
         <Show when={canResize()}>
           <ResizeHandles />
         </Show>

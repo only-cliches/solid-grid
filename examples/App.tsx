@@ -69,10 +69,34 @@ function BasicExample() {
           <button onClick={() => setLayout(basicLayout)}>Reset layout</button>
         </div>
       </div>
-      <Grid layout={layout()} snap={snap()} showGrid={showGrid()} onChange={setLayout} class="example-grid">
+      <Grid
+        layout={layout()}
+        snap={snap()}
+        showGrid={showGrid()}
+        onChange={setLayout}
+        class="example-grid"
+        style={{
+          "--solid-grid-line-color": "rgb(250 204 21 / .22)",
+          "--solid-grid-selection-color": "#fbbf24"
+        }}
+      >
         <GridItem id="summary" minW={2} minH={2}><Card title="Summary" detail="Drag or resize" class="card-cyan" /></GridItem>
-        <GridItem id="chart" minW={3} minH={2}><Card title="Chart" detail="Collision-safe" class="card-violet" /></GridItem>
-        <GridItem id="notes" minW={2} minH={2}><Card title="Notes" detail="Arrow keys work too" class="card-orange" /></GridItem>
+        <GridItem
+          id="chart"
+          minW={3}
+          minH={2}
+          style={{
+            "--example-card-image": "url('https://images.unsplash.com/photo-1785970968425-334741185e10?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=640')"
+          }}
+        >
+          <Card title="Photo card" detail="Custom property background" class="card-photo" />
+        </GridItem>
+        <GridItem
+          id="notes"
+          minW={2}
+          minH={2}
+          render={(id) => <Card title="Notes" detail={`Rendered for ${id}`} class="card-orange" />}
+        />
       </Grid>
     </section>
   );

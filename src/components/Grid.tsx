@@ -58,6 +58,7 @@ export function Grid(props: GridProps): JSX.Element {
   };
 
   const rootStyle = (): JSX.CSSProperties => ({
+    ...props.style,
     "--solid-grid-columns": String(grid().columns),
     "--solid-grid-rows": String(grid().rows)
   });

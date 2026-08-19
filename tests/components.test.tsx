@@ -27,6 +27,27 @@ describe("SolidJS components", () => {
     expect(view.getByText("B")).toBeInTheDocument();
   });
 
+  it("preserves custom style properties while controlling grid geometry", () => {
+    const view = render(() => (
+      <Grid layout={initialLayout} style={{ "--solid-grid-selection-color": "#fbbf24" }}>
+        <GridItem id="a" style={{ "--example-card-image": "url(example.jpg)" }}>A</GridItem>
+      </Grid>
+    ));
+    const surface = view.container.querySelector("[data-solid-grid]") as HTMLElement;
+    const item = view.container.querySelector('[data-solid-grid-item="a"]') as HTMLElement;
+    expect(surface).toHaveStyle({ "--solid-grid-selection-color": "#fbbf24" });
+    expect(item).toHaveStyle({ "--example-card-image": "url(example.jpg)", width: "33.33333333333333%" });
+  });
+
+  it("renders item content through its stable ID", () => {
+    const view = render(() => (
+      <Grid layout={initialLayout}>
+        <GridItem id="a" render={(id) => <span>Rendered for {id}</span>} />
+      </Grid>
+    ));
+    expect(view.getByText("Rendered for a")).toBeInTheDocument();
+  });
+
   it("selects items and emits keyboard movement through the controlled callback", async () => {
     const [layout, setLayout] = createSignal(initialLayout);
     let selected = "";

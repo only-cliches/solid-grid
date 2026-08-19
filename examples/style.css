@@ -30,6 +30,7 @@ button:hover, button.active { border-color: #38bdf8; color: #f8fafc; background:
 .example-card span { font-size: .77rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .76; }
 .card-cyan { background: linear-gradient(135deg, #0e7490, #164e63); }
 .card-violet { background: linear-gradient(145deg, #7c3aed, #312e81); }
+.card-photo { background-color: #172554; background-image: linear-gradient(135deg, rgb(2 6 23 / .18), rgb(2 6 23 / .78)), var(--example-card-image); background-position: center; background-size: cover; }
 .card-orange { background: linear-gradient(135deg, #c2410c, #7c2d12); }
 .card-slate { background: linear-gradient(135deg, #475569, #1e293b); }
 .event-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; }

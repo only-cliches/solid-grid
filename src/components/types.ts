@@ -18,6 +18,7 @@ export interface GridProps {
   collision?: "block";
   children: JSX.Element;
   class?: string;
+  style?: JSX.CSSProperties;
   onChange?: (layout: GridLayout) => void;
   onSelect?: (id: string) => void;
   onDragStart?: (event: GridInteractionEvent) => void;
@@ -35,8 +36,12 @@ export interface GridItemProps extends InteractionConstraints {
   locked?: boolean;
   disabled?: boolean;
   selected?: boolean;
-  children: JSX.Element;
+  /** Static content for the item. `render` takes precedence when both are provided. */
+  children?: JSX.Element;
+  /** Render item content from its stable layout ID. */
+  render?: (id: string) => JSX.Element;
   class?: string;
+  style?: JSX.CSSProperties;
   ariaLabel?: string;
   onKeyDown?: (event: KeyboardEvent) => void;
 }
