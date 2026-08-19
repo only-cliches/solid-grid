@@ -1,5 +1,8 @@
 # solid-grid
 
+[![GitHub](https://img.shields.io/badge/GitHub-only--cliches%2Fsolid--grid-181717?logo=github)](https://github.com/only-cliches/solid-grid)
+[![npm version](https://img.shields.io/npm/v/solid-grid?logo=npm)](https://www.npmjs.com/package/solid-grid)
+
 SolidJS library for creating constrained, grid-based 2D layouts.
 
 Solid Grid gives rectangular items freedom within a logical grid. It handles snapping, blocking collisions, surface boundaries, resize constraints, keyboard movement, and deterministic JSON validation while leaving application state with the consumer.
