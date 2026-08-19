@@ -8,7 +8,7 @@
     "type": "git",
     "url": "https://github.com/only-cliches/solid-snap.git"
   },
-  "homepage": "https://github.com/only-cliches/solid-snap#readme",
+  "homepage": "https://only-cliches.github.io/solid-snap/",
   "publishConfig": {
     "access": "public"
   },
