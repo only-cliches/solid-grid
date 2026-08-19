@@ -195,17 +195,7 @@ npm run build:examples
 npm run build:landing
 ```
 
-The landing page includes a live playground, reusable SVG logo, and links to the project source at [github.com/scottlott/solid-grid](https://github.com/scottlott/solid-grid).
-
-### GitHub Pages
-
-The marketing site deploys from `main` through the `Deploy landing site to GitHub Pages` workflow. In the repository's **Settings → Pages**, set the source to **GitHub Actions** once; pushes that change `landing/`, `src/`, or the deployment workflow will then publish to:
-
-```text
-https://scottlott.github.io/solid-grid/
-```
-
-The workflow builds with the `/solid-grid/` asset base required for a project Pages site. Local `npm run dev:landing` remains available at `/`.
+The landing page includes a live playground, reusable SVG logo, and links to the project source at [github.com/only-cliches/solid-grid](https://github.com/only-cliches/solid-grid).
 
 ## Development
 

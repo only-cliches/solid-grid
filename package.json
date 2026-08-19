@@ -6,9 +6,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/scottlott/solid-grid.git"
+    "url": "https://github.com/only-cliches/solid-grid.git"
   },
-  "homepage": "https://github.com/scottlott/solid-grid#readme",
+  "homepage": "https://github.com/only-cliches/solid-grid#readme",
   "publishConfig": {
     "access": "public"
   },

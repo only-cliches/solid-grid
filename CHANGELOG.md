@@ -32,5 +32,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - DOM-free core helpers for geometry, bounds, collisions, validation, snapping, and layout conversion.
 - Interactive basic demo and landing page playground.
 
-[Unreleased]: https://github.com/scottlott/solid-grid/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/scottlott/solid-grid/releases/tag/v0.1.0
+[Unreleased]: https://github.com/only-cliches/solid-grid/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/only-cliches/solid-grid/releases/tag/v0.1.0
