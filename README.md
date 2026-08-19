@@ -1,16 +1,16 @@
-# solid-grid
+# solid-snap
 
-[![GitHub](https://img.shields.io/badge/GitHub-only--cliches%2Fsolid--grid-181717?logo=github)](https://github.com/only-cliches/solid-grid)
-[![npm version](https://img.shields.io/npm/v/solid-grid?logo=npm)](https://www.npmjs.com/package/solid-grid)
+[![GitHub](https://img.shields.io/badge/GitHub-only--cliches%2Fsolid--snap-181717?logo=github)](https://github.com/only-cliches/solid-snap)
+[![npm version](https://img.shields.io/npm/v/solid-snap?logo=npm)](https://www.npmjs.com/package/solid-snap)
 
 SolidJS library for creating constrained, grid-based 2D layouts.
 
-Solid Grid gives rectangular items freedom within a logical grid. It handles snapping, blocking collisions, surface boundaries, resize constraints, keyboard movement, and deterministic JSON validation while leaving application state with the consumer.
+Solid Snap gives rectangular items freedom within a logical grid. It handles snapping, blocking collisions, surface boundaries, resize constraints, keyboard movement, and deterministic JSON validation while leaving application state with the consumer.
 
 ## Installation
 
 ```sh
-npm install solid-grid solid-js
+npm install solid-snap solid-js
 ```
 
 The package is written in TypeScript and publishes ES modules with generated declaration files. `solid-js` is a peer dependency; `interactjs` supplies pointer and touch interaction mechanics.
@@ -21,8 +21,8 @@ The package is written in TypeScript and publishes ES modules with generated dec
 
 ```tsx
 import { createSignal } from "solid-js";
-import { Grid, GridItem, type GridLayout } from "solid-grid";
-import "solid-grid/style.css";
+import { Grid, GridItem, type GridLayout } from "solid-snap";
+import "solid-snap/style.css";
 
 const initialLayout: GridLayout = {
   columns: 48,
@@ -97,13 +97,13 @@ import {
   isInsideBounds,
   overlaps,
   validateLayout
-} from "solid-grid";
+} from "solid-snap";
 ```
 
 For a server-side or command-line validator, the DOM-free entry point is also available explicitly:
 
 ```ts
-import { validateLayout } from "solid-grid/core";
+import { validateLayout } from "solid-snap/core";
 ```
 
 Adjacent rectangles are valid. Colliding items block the candidate and are never automatically moved or repacked.
@@ -141,20 +141,20 @@ Keyboard arrows move the selected/focused item by one snap increment. Shift plus
 
 ## Styling
 
-The library ships sensible headless defaults in `solid-grid/style.css`. Customize these variables or override the documented class names:
+The library ships sensible headless defaults in `solid-snap/style.css`. Customize these variables or override the documented class names:
 
 ```css
-.solid-grid {
-  --solid-grid-line-color: rgb(14 165 233 / 0.25);
-  --solid-grid-selection-color: #f97316;
-  --solid-grid-handle-size: 10px;
+.solid-snap {
+  --solid-snap-line-color: rgb(14 165 233 / 0.25);
+  --solid-snap-selection-color: #f97316;
+  --solid-snap-handle-size: 10px;
 }
 ```
 
 `Grid` and `GridItem` also accept a `style` prop, so custom properties can travel with a specific surface or item without overriding its controlled geometry:
 
 ```tsx
-<Grid style={{ "--solid-grid-selection-color": "#fbbf24" }} /* … */>
+<Grid style={{ "--solid-snap-selection-color": "#fbbf24" }} /* … */>
   <GridItem id="hero" style={{ "--card-image": "url('/hero.jpg')" }}>
     <article class="card-with-image">Hero</article>
   </GridItem>
@@ -198,7 +198,17 @@ npm run build:examples
 npm run build:landing
 ```
 
-The landing page includes a live playground, reusable SVG logo, and links to the project source at [github.com/only-cliches/solid-grid](https://github.com/only-cliches/solid-grid).
+The landing page includes a live playground, reusable SVG logo, and links to the project source at [github.com/only-cliches/solid-snap](https://github.com/only-cliches/solid-snap).
+
+### GitHub Pages
+
+The marketing site deploys from `main` through the `Deploy landing site to GitHub Pages` workflow. Set **Settings → Pages → Source** to **GitHub Actions** after the repository is renamed; deployment targets:
+
+```text
+https://only-cliches.github.io/solid-snap/
+```
+
+The workflow builds with the `/solid-snap/` asset base required for a project Pages site. Local `npm run dev:landing` remains available at `/`.
 
 ## Development
 

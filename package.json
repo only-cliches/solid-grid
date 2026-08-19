@@ -1,39 +1,39 @@
 {
-  "name": "solid-grid",
+  "name": "solid-snap",
   "version": "0.1.0",
   "description": "SolidJS library for constrained, grid-based 2D layouts.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/only-cliches/solid-grid.git"
+    "url": "https://github.com/only-cliches/solid-snap.git"
   },
-  "homepage": "https://github.com/only-cliches/solid-grid#readme",
+  "homepage": "https://github.com/only-cliches/solid-snap#readme",
   "publishConfig": {
     "access": "public"
   },
-  "main": "./dist/solid-grid.cjs",
-  "module": "./dist/solid-grid.js",
+  "main": "./dist/solid-snap.cjs",
+  "module": "./dist/solid-snap.js",
   "types": "./dist/package-types.d.ts",
   "exports": {
     ".": {
       "types": "./dist/package-types.d.ts",
-      "import": "./dist/solid-grid.js",
-      "require": "./dist/solid-grid.cjs"
+      "import": "./dist/solid-snap.js",
+      "require": "./dist/solid-snap.cjs"
     },
     "./core": {
       "types": "./dist/core-entry.d.ts",
       "import": "./dist/core.js",
       "require": "./dist/core.cjs"
     },
-    "./style.css": "./dist/solid-grid.css",
+    "./style.css": "./dist/solid-snap.css",
     "./package.json": "./package.json"
   },
   "files": [
     "dist"
   ],
   "sideEffects": [
-    "./dist/solid-grid.css"
+    "./dist/solid-snap.css"
   ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",

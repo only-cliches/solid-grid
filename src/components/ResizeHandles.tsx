@@ -18,9 +18,9 @@ export function ResizeHandles(): JSX.Element {
       {handles.map((direction) => (
         <span
           aria-hidden="true"
-          class={`solid-grid__handle solid-grid__handle--${direction}`}
-          data-solid-grid-handle={direction}
-          data-solid-grid-edge={directionToEdges(direction)}
+          class={`solid-snap__handle solid-snap__handle--${direction}`}
+          data-solid-snap-handle={direction}
+          data-solid-snap-edge={directionToEdges(direction)}
         />
       ))}
     </>

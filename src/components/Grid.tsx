@@ -59,8 +59,8 @@ export function Grid(props: GridProps): JSX.Element {
 
   const rootStyle = (): JSX.CSSProperties => ({
     ...props.style,
-    "--solid-grid-columns": String(grid().columns),
-    "--solid-grid-rows": String(grid().rows)
+    "--solid-snap-columns": String(grid().columns),
+    "--solid-snap-rows": String(grid().rows)
   });
 
   onCleanup(() => {
@@ -71,9 +71,9 @@ export function Grid(props: GridProps): JSX.Element {
     <GridContext.Provider value={context}>
       <div
         ref={surfaceElement}
-        class={`solid-grid${props.showGrid ? " solid-grid--show-grid" : ""}${props.class ? ` ${props.class}` : ""}`}
+        class={`solid-snap${props.showGrid ? " solid-snap--show-grid" : ""}${props.class ? ` ${props.class}` : ""}`}
         style={rootStyle()}
-        data-solid-grid
+        data-solid-snap
       >
         {props.children}
       </div>

@@ -76,8 +76,8 @@ function BasicExample() {
         onChange={setLayout}
         class="example-grid"
         style={{
-          "--solid-grid-line-color": "rgb(250 204 21 / .22)",
-          "--solid-grid-selection-color": "#fbbf24"
+          "--solid-snap-line-color": "rgb(250 204 21 / .22)",
+          "--solid-snap-selection-color": "#fbbf24"
         }}
       >
         <GridItem id="summary" minW={2} minH={2}><Card title="Summary" detail="Drag or resize" class="card-cyan" /></GridItem>
@@ -169,7 +169,7 @@ export function App() {
   return (
     <main class="examples-shell">
       <header class="examples-header">
-        <p class="examples-kicker">Solid Grid</p>
+        <p class="examples-kicker">Solid Snap</p>
         <h1>Interactive examples</h1>
         <p>Use these focused playgrounds to explore the library before wiring it into an application.</p>
       </header>

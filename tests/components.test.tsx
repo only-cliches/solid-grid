@@ -20,22 +20,22 @@ describe("SolidJS components", () => {
         <GridItem id="b">B</GridItem>
       </Grid>
     ));
-    const surface = view.container.querySelector("[data-solid-grid]") as HTMLElement;
-    const item = view.container.querySelector('[data-solid-grid-item="a"]') as HTMLElement;
-    expect(surface).toHaveClass("solid-grid--show-grid");
+    const surface = view.container.querySelector("[data-solid-snap]") as HTMLElement;
+    const item = view.container.querySelector('[data-solid-snap-item="a"]') as HTMLElement;
+    expect(surface).toHaveClass("solid-snap--show-grid");
     expect(item).toHaveStyle({ left: "0%", top: "0%", width: "33.33333333333333%", height: "25%" });
     expect(view.getByText("B")).toBeInTheDocument();
   });
 
   it("preserves custom style properties while controlling grid geometry", () => {
     const view = render(() => (
-      <Grid layout={initialLayout} style={{ "--solid-grid-selection-color": "#fbbf24" }}>
+      <Grid layout={initialLayout} style={{ "--solid-snap-selection-color": "#fbbf24" }}>
         <GridItem id="a" style={{ "--example-card-image": "url(example.jpg)" }}>A</GridItem>
       </Grid>
     ));
-    const surface = view.container.querySelector("[data-solid-grid]") as HTMLElement;
-    const item = view.container.querySelector('[data-solid-grid-item="a"]') as HTMLElement;
-    expect(surface).toHaveStyle({ "--solid-grid-selection-color": "#fbbf24" });
+    const surface = view.container.querySelector("[data-solid-snap]") as HTMLElement;
+    const item = view.container.querySelector('[data-solid-snap-item="a"]') as HTMLElement;
+    expect(surface).toHaveStyle({ "--solid-snap-selection-color": "#fbbf24" });
     expect(item).toHaveStyle({ "--example-card-image": "url(example.jpg)", width: "33.33333333333333%" });
   });
 
@@ -67,7 +67,7 @@ describe("SolidJS components", () => {
         <GridItem id="b"> B </GridItem>
       </Grid>
     ));
-    const item = view.container.querySelector('[data-solid-grid-item="a"]') as HTMLElement;
+    const item = view.container.querySelector('[data-solid-snap-item="a"]') as HTMLElement;
     fireEvent.click(item);
     fireEvent.keyDown(item, { key: "ArrowRight" });
     expect(selected).toBe("a");
@@ -83,8 +83,8 @@ describe("SolidJS components", () => {
         <GridItem id="a" locked>A</GridItem>
       </Grid>
     ));
-    const item = view.container.querySelector('[data-solid-grid-item="a"]') as HTMLElement;
-    expect(item.querySelectorAll("[data-solid-grid-handle]")).toHaveLength(0);
+    const item = view.container.querySelector('[data-solid-snap-item="a"]') as HTMLElement;
+    expect(item.querySelectorAll("[data-solid-snap-handle]")).toHaveLength(0);
     fireEvent.keyDown(item, { key: "ArrowRight" });
     expect(changes).toHaveLength(0);
   });
@@ -96,7 +96,7 @@ describe("SolidJS components", () => {
         <GridItem id="a">A</GridItem>
       </Grid>
     ));
-    const item = view.container.querySelector('[data-solid-grid-item="a"]') as HTMLElement;
+    const item = view.container.querySelector('[data-solid-snap-item="a"]') as HTMLElement;
     const before = item.getAttribute("style");
     setSnap(1);
     expect(item.getAttribute("style")).toBe(before);

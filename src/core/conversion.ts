@@ -101,7 +101,7 @@ export function convertLayout(
 
 export const gridLayoutSchema = {
   $schema: "http://json-schema.org/draft-07/schema#",
-  title: "Solid Grid Layout",
+  title: "Solid Snap Layout",
   type: "object",
   additionalProperties: false,
   required: ["columns", "rows", "items"],

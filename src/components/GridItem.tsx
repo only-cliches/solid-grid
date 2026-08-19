@@ -195,10 +195,10 @@ export function GridItem(props: GridItemProps): JSX.Element {
       .resizable({
         enabled: true,
         edges: {
-          top: '[data-solid-grid-edge~="top"]',
-          bottom: '[data-solid-grid-edge~="bottom"]',
-          left: '[data-solid-grid-edge~="left"]',
-          right: '[data-solid-grid-edge~="right"]'
+          top: '[data-solid-snap-edge~="top"]',
+          bottom: '[data-solid-snap-edge~="bottom"]',
+          left: '[data-solid-snap-edge~="left"]',
+          right: '[data-solid-snap-edge~="right"]'
         },
         onstart: (event) => begin("resize", directionFromEdges(event.edges)),
         onmove: move,
@@ -214,19 +214,19 @@ export function GridItem(props: GridItemProps): JSX.Element {
     <Show when={displayedRect()}>
       <div
         ref={element}
-        class={`solid-grid__item${context.isSelected(props.id, props.selected) ? " solid-grid__item--selected" : ""}${props.class ? ` ${props.class}` : ""}`}
+        class={`solid-snap__item${context.isSelected(props.id, props.selected) ? " solid-snap__item--selected" : ""}${props.class ? ` ${props.class}` : ""}`}
         style={itemStyle()}
         role="group"
         aria-label={props.ariaLabel}
         tabIndex={0}
-        data-solid-grid-item={props.id}
+        data-solid-snap-item={props.id}
         onClick={() => context.select(props.id)}
         onKeyDown={(event) => {
           moveByKeyboard(event);
           props.onKeyDown?.(event);
         }}
       >
-        <div class="solid-grid__content">{content()}</div>
+        <div class="solid-snap__content">{content()}</div>
         <Show when={canResize()}>
           <ResizeHandles />
         </Show>

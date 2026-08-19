@@ -70,11 +70,11 @@ export function App() {
     <main class="demo-shell">
       <header class="demo-header">
         <div>
-          <p class="eyebrow">Solid Grid</p>
+          <p class="eyebrow">Solid Snap</p>
           <h1>Structured freedom for 2D layouts.</h1>
           <p class="lede">Drag, resize, snap, and validate rectangular content without letting items collide.</p>
         </div>
-        <a class="github-link" href="https://github.com/only-cliches/solid-grid" target="_blank" rel="noreferrer">
+        <a class="github-link" href="https://github.com/only-cliches/solid-snap" target="_blank" rel="noreferrer">
           View on GitHub ↗
         </a>
       </header>

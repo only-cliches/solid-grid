@@ -39,7 +39,7 @@ jobs:
       - name: Build landing site
         run: npm run build:landing
         env:
-          PAGES_BASE: /solid-grid/
+          PAGES_BASE: /solid-snap/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -9,11 +9,11 @@ export default defineConfig({
         index: "src/index.ts",
         core: "src/core-entry.ts"
       },
-      name: "SolidGrid",
+      name: "SolidSnap",
       formats: ["es", "cjs"],
       fileName: (format, entryName) => {
         const extension = format === "es" ? "js" : "cjs";
-        return entryName === "index" ? `solid-grid.${extension}` : `${entryName}.${extension}`;
+        return entryName === "index" ? `solid-snap.${extension}` : `${entryName}.${extension}`;
       }
     },
     rollupOptions: {
